@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: vitalbytes-backend
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vitalbytes-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://frontend-six-delta-65.vercel.app
+      - key: OPENAI_API_KEY
+        sync: false
+
+databases:
+  - name: vitalbytes-db
+    databaseName: vitalbytes
+    user: vitalbytes
+    plan: free
