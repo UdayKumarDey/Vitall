@@ -1,6 +1,6 @@
 import jwt, { SignOptions } from 'jsonwebtoken';
 import { config } from '../config';
-import { UserRole } from '@vitalbytes/shared';
+import { UserRole } from '../shared';
 
 export interface JWTPayload {
   userId: string;

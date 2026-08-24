@@ -1,6 +1,6 @@
 import OpenAI from 'openai';
 import { config } from '../config';
-import { SymptomInput, AIAssessmentOutput } from '@vitalbytes/shared';
+import { SymptomInput, AIAssessmentOutput } from '../shared';
 
 const openai = new OpenAI({
   apiKey: config.ai.openaiApiKey,
